@@ -9,7 +9,7 @@ import valid from './public/validate.js'
 
 const root=fileURLToPath(new URL('.',import.meta.url))
 const mime={html:'text/html; charset=utf-8',js:'text/javascript',css:'text/css',svg:'image/svg+xml',webp:'image/webp',woff2:'font/woff2',txt:'text/plain'}
-const assets=['index.html','app.js','style.css','icons.js','validate.js','mark.svg','display.woff2','planner.js','ui.woff2','font-license.txt']
+const assets=['index.html','app.js','style.css','icons.js','validate.js','mark.svg','display.woff2','planner.js','calendar.js','ui.woff2','font-license.txt']
 export function handler(dir,token){
  const file=resolve(dir,'planner.json')
  return async (req,res)=>{

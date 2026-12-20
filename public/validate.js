@@ -1,6 +1,7 @@
 function valid(data){
  const isDate=d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d)&&!isNaN(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d
  const isTime=t=>typeof t==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(t)
+ const timed=x=>isTime(x.start)&&isTime(x.end)&&x.start<x.end
  const range=(n,max,min=0)=>Number.isInteger(n)&&n>=min&&n<=max
  const text=(s,max=100)=>typeof s==='string'&&s.trim().length>0&&s.length<=max
  const list=(array,fn)=>Array.isArray(array)&&array.every(fn)
@@ -30,10 +31,10 @@ function valid(data){
  return ['events','tasks','habits'].every(k=>list(data[k],x=>{
   if(!x||typeof x.id!=='string'||!/^[a-z0-9]{1,40}$/.test(x.id)||ids.has(x.id)||!text(x.title)||!range(x.cat,4))return false
   ids.add(x.id)
-  if(k==='tasks')return isDate(x.date)&&typeof x.done==='boolean'
+  if(k==='tasks')return isDate(x.date)&&typeof x.done==='boolean'&&(x.start===undefined&&x.end===undefined||timed(x))
   if(!range(x.symbol,10))return false
   if(k==='habits')return list(x.dates,isDate)&&optional(x.days,weekdays)
-  return isDate(x.date)&&isTime(x.start)&&isTime(x.end)&&x.start<x.end&&optional(x.repeat,weekdays)&&optional(x.checked,ds=>list(ds,isDate))
+  return isDate(x.date)&&timed(x)&&optional(x.repeat,weekdays)&&optional(x.checked,ds=>list(ds,isDate))&&optional(x.excluded,ds=>list(ds,isDate))
  }))
 }
 if(typeof module!=='undefined')module.exports=valid

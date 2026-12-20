@@ -33,6 +33,8 @@ The standalone file, LAN server and cloud site have separate storage. To transfe
 - **Today** shows a ring based on completed events, priorities and scheduled habits. Tap the date to choose a different day, or swipe across the date on a phone. Select Today to return to the current date.
 - **Clear your head** accepts one thought per line. Select Sort it or press Ctrl/Command + Enter. A timed line makes an event and an untimed line makes a task. Use the microphone if your browser supports speech recognition. It may ask for permission and process speech through its provider. Keyboard dictation also works.
 - **Week** accepts entries such as `Dentist Tue 4pm`, `gym every mon wed fri 7am`, `team call thu 11am for 45 min` and `walk every day 6pm`. Press Enter. The selected week determines weekday dates here. Today uses the next matching weekday. Select an empty hour to add an event manually. Editing or deleting a repeating event affects the series.
+- **Reschedule** by dragging a block with your mouse or finger. Week snaps to 15-minute intervals and keeps the duration. On a phone, hold near the edge to scroll as you drag. In Month, drag to another date to keep the same time. Dragging a repeating event moves only that occurrence. Release outside the calendar or press Escape to cancel. Undo is available for six seconds after a move.
+- Drag a **List** task onto a time in Week to reserve an hour. Tap the block to change its duration. Drag it back to List to clear the time. The task keeps its completion and priority, and appears once in the daily progress calculation.
 - Tap the water glass to log a drink. Use the controls on Sleep, Move and Reading to adjust totals. Edit targets under Me. Select the count by Top 3 to change priorities. Select the plus by Streaks to record a quit date.
 - Select **Me** for the monthly calendar, tasks, habits, goals for daily trackers, focus timer, search and settings. Choose the weekdays for each habit. Days off preserve its streak. Press N for a new task or Ctrl/Command + K for search.
 - **Notes** keeps your daily reflections. Notes, mood, energy and completed focus minutes appear in your history. The active timer stays on the device where it started.
@@ -41,5 +43,7 @@ The standalone file, LAN server and cloud site have separate storage. To transfe
 ## Development
 
 The editable frontend is in `public/`. Run `npm start` for loopback only, `npm test` for planner and API checks and `npm run build` to regenerate the standalone files. The server keeps records and pairing credentials in `.data/`. Exclude this folder when sharing source code.
+
+For the optional mouse and touch regression tests on Linux, run `npm install --no-save --ignore-scripts --package-lock=false playwright-core@1.60.0 @sparticuz/chromium@148.0.0` and `node tests/calendar.browser.mjs`. These checks use a local calendar fixture in an isolated browser.
 
 Adwaita Sans and Anton are distributed under the SIL Open Font License in `public/font-license.txt`.

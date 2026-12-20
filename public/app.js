@@ -40,9 +40,15 @@ try{
 const storage='lifeos.v1'
 let db=JSON.parse(store.getItem(storage)||'null')||initial()
 let notifyTimer
-function notify(s){
+function notify(s,undo){
  const box=$('#notice');box.textContent=s;box.classList.add('show')
- clearTimeout(notifyTimer);notifyTimer=setTimeout(()=>box.classList.remove('show'),3000)
+ if(undo){
+  const action=document.createElement('button')
+  action.textContent='Undo'
+  action.onclick=undo
+  box.append(action)
+ }
+ clearTimeout(notifyTimer);notifyTimer=setTimeout(()=>{box.classList.remove('show');box.querySelector('button')?.remove()},undo?6000:3000)
 }
 function save(){
  let saved=false
@@ -107,14 +113,17 @@ function calendar(){
  const n=Math.ceil(((d.getDay()+6)%7+new Date(d.getFullYear(),d.getMonth()+1,0).getDate())/7)*7
  return `<section class="card month">${title(fmt(day,{month:'long',year:'numeric'}),'calendar',ib('month:-1','left','Previous month')+ib('month:1','right','Next month'))}
  <div class="cal">${week(day).map(s=>'<b>'+fmt(s,{weekday:'short'})+'</b>').join('')}${Array.from({length:n},(_,i)=>{
- const s=shift(start,i),events=eventsFor(s),tasks=onDay('tasks',s)
- return btn('openDay:'+s,`<strong>${+s.slice(-2)}</strong><div>${events.slice(0,2).map(e=>'<span class="'+tone(e.cat)+'">'+esc(e.title)+'</span>').join('')}${tasks.length?'<small>'+count(tasks)+'/'+tasks.length+' tasks</small>':''}</div>`,(s===day?'picked ':'')+(s===today()?'now ':'')+(s.slice(0,7)!==day.slice(0,7)?'muted':''),full(s))
+ const s=shift(start,i),items=[...eventsFor(s),...onDay('tasks',s).filter(t=>!t.start)]
+ return `<div data-date="${s}" class="monthCell ${s===day?'picked':''} ${s===today()?'now':''} ${s.slice(0,7)!==day.slice(0,7)?'muted':''}">
+ ${btn('openDay:'+s,'<strong>'+Number(s.slice(-2))+'</strong>','monthDate',full(s))}
+ ${calendarItems(items)}</div>`
  }).join('')}</div></section>`
 }
 function toolbar(){
  return `<div class="bar"><h1>${page==='Journal'?'Notes':page}</h1><div class="row">${ib('step:-1','left','Previous day')}${btn('pick',short(day),'dateBtn')}${ib('step:1','right','Next day')}${btn('today','Today','light')}${btn(page==='Journal'?'journalNew':page==='Calendar'?'new:event':page==='Tasks'?'new:task':'new:habit',icon('plus',18)+'Add','primary')}</div></div>`
 }
 function render(motion=false){
+ cancelCalendarDrag()
  header()
  const views={
  Overview:dashboard,Week:weekView,Year:yearView,Me:meView,
@@ -204,7 +213,7 @@ function editor(type,id,hour,selectedDay=day){
  show(dialogTop((id?'Edit ':'New ')+type)+(!id?'<div class="tabs">'+tabs+btn('journalNew','Note')+'</div>':'')+
  form(field(label+' name','title','text',row.title,'maxlength="100" placeholder="Give it a name" autofocus')+
  (type!=='habit'?field('Date','date','date',row.date||selectedDay,'min="1000-01-01" max="9999-12-31"'):'')+
- (type==='event'?'<div class="row">'+field('From','start','time',row.start||(hour!=null?hhmm(hour*60):'09:00'))+field('To','end','time',row.end||(hour!=null?hhmm(Math.min(hour*60+60,1439)):'10:00'))+'</div>':'')+
+ (type==='event'||type==='task'&&row.start?'<div class="row">'+field('From','start','time',row.start||(hour!=null?hhmm(hour*60):'09:00'))+field('To','end','time',row.end||(hour!=null?hhmm(Math.min(hour*60+60,1439)):'10:00'))+'</div>':'')+
  (type==='task'?'<label class="pinTask"><input type="checkbox" name="top" '+(row.top||fromPriorities?'checked':'')+'> Include in Top 3</label>':'')+
  (type==='habit'?habitDays(row):'')+
  (row.repeat?'<p>Changes apply to this repeating series.</p>':'')+
@@ -296,6 +305,7 @@ document.addEventListener('click',e=>{
   case 'day':day=a;break
   case 'step':day=shift(day,+a);break
   case 'month':{let d=date(day);d.setDate(1);d.setMonth(d.getMonth()+Number(a));day=key(d);break}
+  case 'moreItems':return toggleCalendarItems(b)
   case 'pick':
    show(dialogTop('Choose date')+form(field('Date','date','date',day,'min="1000-01-01" max="9999-12-31"'),'View day'))
    $('form').onsubmit=e=>{e.preventDefault();day=e.target.elements.date.value;modal.close();render(true)};return
@@ -451,7 +461,7 @@ async function sync(){
     setRevision(remote.version)
     if(snapshot===JSON.stringify(db))markSaved()
     else resend=true
-   }else if(remote.version!==revision&&!dirty&&!modal.open&&!document.activeElement.matches('input,textarea')){
+   }else if(remote.version!==revision&&!dirty&&!calendarDrag&&!modal.open&&!document.activeElement.matches('input,textarea')){
     applyRemote(remote)
    }
   }
@@ -463,6 +473,7 @@ async function sync(){
   if(resend)queueSync()
  }
 }
+enableCalendarDrag()
 let swipe
 main.addEventListener('touchstart',e=>{
  swipe=e.target.closest('.datetext')&&e.touches.length===1?e.touches[0]:null

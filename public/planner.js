@@ -54,15 +54,21 @@ function dial(value,max,center,caption,cls=''){
  const p=Math.min(100,pct(value,max))
  return `<div class="dial ${cls}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="44" pathLength="100" stroke-dasharray="${p} 100"/></svg><div><b>${center}</b><small>${caption}</small></div></div>`
 }
+function occursOn(e,d){
+ return (e.date===d||e.date<d&&e.repeat?.includes(date(d).getDay()))&&!e.excluded?.includes(d)
+}
 function eventsFor(d){
- return db.events.filter(e=>e.date===d||e.date<d&&e.repeat?.includes(date(d).getDay())).map(e=>e.repeat?{...e,done:!!e.checked?.includes(d)}:e).sort((a,b)=>a.start.localeCompare(b.start))
+ const events=db.events.filter(e=>occursOn(e,d)).map(e=>({...e,isTask:false,done:e.repeat?!!e.checked?.includes(d):e.done}))
+ const tasks=onDay('tasks',d).filter(t=>t.start).map(t=>({...t,isTask:true}))
+ return [...events,...tasks].sort((a,b)=>a.start.localeCompare(b.start))
 }
 const topTasks=()=>onDay('tasks').filter(t=>t.top).slice(0,3)
 function overview(events){
  const d=date(day),yr=d.getFullYear(),hr=new Date().getHours()
  const left=Math.round((date((yr+1)+'-01-01')-d)/86400000)
- const complete=count(events)+count(topTasks())+todaysHabits().filter(h=>h.dates.includes(day)).length
- const score=pct(complete,events.length+topTasks().length+todaysHabits().length)
+ const priorities=topTasks().filter(t=>!t.start)
+ const complete=count(events)+count(priorities)+todaysHabits().filter(h=>h.dates.includes(day)).length
+ const score=pct(complete,events.length+priorities.length+todaysHabits().length)
  const next=events.find(e=>!e.done)
  const greeting=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'
  return `<section class="card overview">
@@ -91,7 +97,7 @@ function plan(events){
  const rows=events.filter(e=>mins(e.start)>=start*60&&mins(e.start)<end*60)
  return rows.length?'<h4>'+label+'</h4>'+rows.map(e=>{
  const duration=mins(e.end)-mins(e.start)
- return `<div class="event ${e.done?'done':''}"><time>${tinyTime(e.start)}</time><i></i>${btn('edit:event:'+e.id,`<span>${esc(e.title)}</span><small>${duration%60?duration+' min':duration/60+'h'}${e.repeat?' · repeats':''}</small>`,'name')}${check('event:'+e.id,e.done,e.title)}</div>`
+ return `<div class="event ${e.done?'done':''}"><time>${tinyTime(e.start)}</time><i></i>${btn((e.isTask?'edit:task:':'edit:event:')+e.id,`<span>${esc(e.title)}</span><small>${duration%60?duration+' min':duration/60+'h'}${e.repeat?' · repeats':''}</small>`,'name')}${check((e.isTask?'check:':'event:')+e.id,e.done,e.title)}</div>`
  }).join(''):''
  }).join('')||empty('Add an event','new:event')}</div>
  <input id="quick" enterkeyhint="done" maxlength="150" aria-label="Add to plan" placeholder="Add to today: lunch with Sam 1pm"></section>`
@@ -141,7 +147,7 @@ function dashboard(){
 
 function weekView(){
  const dates=week(day),all=dates.map(eventsFor)
- const taskDays=dates.map(d=>onDay('tasks',d).filter(t=>!t.sample))
+ const taskDays=dates.map(d=>onDay('tasks',d).filter(t=>!t.start))
  const start=Math.min(7,...all.flat().map(e=>Math.floor(mins(e.start)/60)))
  const end=Math.max(22,...all.flat().map(e=>Math.ceil(mins(e.end)/60)))
  const hours=Array.from({length:end-start},(_,i)=>i+start)
@@ -152,10 +158,10 @@ function weekView(){
  <input id="quick" enterkeyhint="done" maxlength="150" placeholder="Type it like you would say it: dentist tue 4pm" aria-label="Add to week"></div>
  <div class="suggestions">${examples.map((s,i)=>btn('example:'+i,s,'chip')).join('')}</div>
  <div class="weekscroll"><div class="weekgrid"><div></div>${dates.map(d=>btn('openDay:'+d,`<small>${fmt(d,{weekday:'short'})}</small><b class="display">${+d.slice(-2)}</b>`,'dayhead '+(d===today()?'accent':''))).join('')}
- ${taskDays.some(ts=>ts.length)?'<div class="allDay">List</div>'+taskDays.map(ts=>'<div class="dayTasks">'+ts.map(t=>btn('edit:task:'+t.id,esc(t.title),t.done?'done':'')).join('')+'</div>').join(''):''}
+ ${taskDays.some(ts=>ts.length)||all.some(rows=>rows.some(e=>e.isTask))?'<div class="allDay">List</div>'+taskDays.map((ts,i)=>'<div class="dayTasks" data-date="'+dates[i]+'">'+calendarItems(ts)+'</div>').join(''):''}
  <div class="axis">${hours.map(h=>'<small>'+tinyTime(hhmm(h*60))+'</small>').join('')}</div>
- ${dates.map((d,i)=>`<div class="column ${d===today()?'current':''}">${hours.map(h=>btn('slot:'+d+':'+h,'','hour','Add event at '+tinyTime(hhmm(h*60))+' '+short(d))).join('')}
- ${layoutEvents(all[i]).map(({event:e,lane,width})=>`<button class="block ${e.routine||e.repeat?'routine':''} ${e.done?'done':''}" data-action="weekEvent:${e.id}:${d}" style="top:${(mins(e.start)-start*60)*44/60}px;height:${Math.max(21,(mins(e.end)-mins(e.start))*44/60-2)}px;left:calc(${lane*100/width}% + 2px);width:calc(${100/width}% - 4px)" title="${esc(e.title)} · ${tinyTime(e.start)}"><span>${esc(e.title)}</span><small>${tinyTime(e.start)}</small></button>`).join('')}
+ ${dates.map((d,i)=>`<div class="column ${d===today()?'current':''}" data-date="${d}" data-start="${start*60}">${hours.map(h=>btn('slot:'+d+':'+h,'','hour','Add event at '+tinyTime(hhmm(h*60))+' '+short(d))).join('')}
+ ${layoutEvents(all[i]).map(({event:e,lane,width})=>`<button class="calendarItem block ${e.routine||e.repeat?'routine':''} ${e.done?'done':''}" data-action="edit:${e.isTask?'task':'event'}:${e.id}" style="top:${(mins(e.start)-start*60)*44/60}px;height:${Math.max(21,(mins(e.end)-mins(e.start))*44/60-2)}px;left:calc(${lane*100/width}% + 2px);width:calc(${100/width}% - 4px)" title="${esc(e.title)} · ${tinyTime(e.start)} · Drag to reschedule"><span>${esc(e.title)}</span><small>${tinyTime(e.start)}</small></button>`).join('')}
  ${d===today()?'<div class="nowline" data-start="'+start*60+'"></div>':''}</div>`).join('')}
  </div></div></section>`
 }
@@ -449,7 +455,6 @@ function extraAction(act,a,id,b){
    el.value+=(el.value?'\n':'')+b.textContent;store.setItem('lifeos.draft',el.value);el.focus();return
   }
   case 'slot':return editor('event',null,+id,a)
-  case 'weekEvent':return editor('event',a)
   case 'openDay':day=a;return navigate('Overview')
   case 'year':planYear=Math.max(1000,Math.min(9999,planYear+Number(a)));return render(true)
   case 'rate':editYear().scores[+a]=+id;break
