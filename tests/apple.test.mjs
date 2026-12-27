@@ -50,6 +50,7 @@ test('CalDAV retries are idempotent, edits retain identity and unscheduling only
     fetchCalendarObjects: async () => objects,
     createCalendarObject: async ({ filename, iCalString }) => {
       assert.ok(!iCalString.includes('private journal'))
+      assert.ok(!/RRULE|EXDATE|INJECTED/.test(iCalString))
       writes.push('create')
       objects.push({ url: connection.url + filename, data: iCalString, etag: 'one' })
       return { ok: true }
@@ -69,6 +70,7 @@ test('CalDAV retries are idempotent, edits retain identity and unscheduling only
     },
   }
   const next = structuredClone(record)
+  Object.assign(next.data.tasks[0], { repeat: [0], excluded: ['x\r\nINJECTED:1'] })
   next.data.tasks.push(
     { ...block, id: 'sample', sample: true },
     { id: 'untimed', date: block.date, cat: 0, done: false, title: 'Untimed' }
