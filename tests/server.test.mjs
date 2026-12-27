@@ -2,7 +2,6 @@ import {test} from 'node:test'
 import {strict as assert} from 'node:assert'
 import {Readable} from 'node:stream'
 import {mkdtempSync,rmSync} from 'node:fs'
-import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {handler} from '../server.mjs'
 import valid from '../public/validate.js'
@@ -16,7 +15,7 @@ test('backup validation checks dates, event ranges and ids',()=>{
  assert.ok(!valid({...data,logs:{'2026-12-20':{mood:7}}}))
 })
 test('paired devices share changes and an outdated write cannot replace newer data',async t=>{
- const dir=mkdtempSync(join(tmpdir(),'lifeos-'))
+ const dir=mkdtempSync(join(process.cwd(),'lifeos-'))
  t.after(()=>rmSync(dir,{recursive:true,force:true}))
  async function request(method='GET',body,token='test',url='/api/planner'){
   const req=Object.assign(Readable.from(body?[JSON.stringify(body)]:[]),{method,url,headers:{authorization:'Bearer '+token}})

@@ -5,13 +5,10 @@ import {runInNewContext} from 'node:vm'
 import valid from '../public/validate.js'
 
 const read=name=>readFileSync(new URL('../public/'+name+'.js',import.meta.url),'utf8')
-const app=read('app')
 function planner(){
  const db={name:'Test',minutes:25,events:[],tasks:[],habits:[],logs:{}}
  const env={db,document:{addEventListener(){}}}
- runInNewContext(app.slice(app.indexOf('const pad='),app.indexOf('const esc='))+
-  app.slice(app.indexOf('const onDay='),app.indexOf('const count='))+
-  read('planner')+'\n'+read('calendar'),env)
+ runInNewContext(read('core')+'\n'+read('planner')+'\n'+read('calendar'),env)
  return env
 }
 const mon='2026-12-14',wed='2026-12-16',fri='2026-12-18'

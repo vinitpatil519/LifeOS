@@ -11,21 +11,14 @@ button:active{transform:scale(.95)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 svg{flex:none;vertical-align:middle}
 .wrap{width:min(1580px,97%);margin:auto}
-small,.subtle,.meta,.timestamp{font:500 .775rem/1.4 var(--mono);color:var(--muted);letter-spacing:0}
+small,.subtle,.meta{font:500 .775rem/1.4 var(--mono);color:var(--muted);letter-spacing:0}
 p{font-size:.93rem;line-height:1.5;color:var(--muted)}
-.row,.top,.tools,nav,.title,.actions,.cap,h2,.meta,.item,.task,.event,.controls,.bar,.level,.tabs,.faces,.weekbar,.suggestions{display:flex;align-items:center}
-.row,.tools,.bar,.controls,.weekbar{gap:10px}
-.spread,.top,.bar,.cap,.level{justify-content:space-between}
-.top{height:clamp(76px,5.8vw,90px);position:relative}
-.brand,.display,.number,.dial b,.clock{font-family:Display,Impact,sans-serif;font-weight:400;line-height:1.06;text-transform:uppercase;letter-spacing:-.015em}
-.brand{gap:10px;font-size:1.52rem;letter-spacing:.005em}
-.brand i{display:grid;place-items:center;width:34px;height:34px;background:var(--accent);color:var(--accentInk);box-shadow:0 0 25px var(--halo),inset 0 1px 1px #ffffff50;border-radius:calc(var(--radius)*.5)}
-.brand svg{stroke-width:2.2}
-nav{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:4px;background:linear-gradient(160deg,rgba(var(--borderRGB),.082),rgba(var(--borderRGB),.04));border:1px solid var(--line);border-radius:60px;box-shadow:inset 0 1px 1px #ffffff08,0 6px 20px #0002;z-index:3}
-nav button,.tabs button{font-size:.92rem;font-weight:505;color:var(--muted);border-radius:60px;padding:0 16px;height:33px;white-space:nowrap}
-nav button.active,.tabs .chosen{background:var(--active);color:var(--activeInk);box-shadow:0 2px 9px #0003;font-weight:620}
-.timestamp{align-items:flex-end;gap:1px;flex-direction:column;letter-spacing:.07em}
-.timestamp b{color:var(--text);font-weight:590}
+.row,.title,.actions,.cap,h2,.meta,.item,.task,.controls,.bar,.level,.tabs,.faces,.weekbar,.suggestions{display:flex;align-items:center}
+.row,.bar,.controls,.weekbar{gap:10px}
+.spread,.bar,.cap,.level{justify-content:space-between}
+.display,.number,.dial b,.clock{font-family:Display,Impact,sans-serif;font-weight:400;line-height:1.06;text-transform:uppercase;letter-spacing:-.015em}
+.tabs button{font-size:.92rem;font-weight:505;color:var(--muted);border-radius:60px;padding:0 16px;height:33px;white-space:nowrap}
+.tabs .chosen{background:var(--active);color:var(--activeInk);box-shadow:0 2px 9px #0003;font-weight:620}
 .icon,.light,.primary,.dateBtn,.danger,.chip,.empty{background-color:var(--fine);border:1px solid var(--line);border-radius:50px;min-height:34px;font-weight:510;font-size:.86rem;padding:0 15px;white-space:nowrap}
 .icon{padding:0;width:34px;height:34px;flex:none}
 .primary,.adjust .icon:last-child,.listening{background-color:var(--accent);color:var(--accentInk);box-shadow:0 4px 19px var(--halo),inset 0 1px 1px #fff3;border-color:rgba(var(--accentRGB),.8);font-weight:620}
@@ -39,24 +32,11 @@ nav button.active,.tabs .chosen{background:var(--active);color:var(--activeInk);
 .meta{justify-content:end;text-align:right;gap:4px}
 .meta .icon{width:24px;min-height:24px;height:24px;border:0;background:transparent}
 .subtle{min-height:24px}
-.board{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);grid-template-rows:auto minmax(192px,auto) minmax(222px,auto) auto}
 .board>.card{display:flex;flex-direction:column}
-.overview{grid-area:1/1/2/6;min-height:clamp(229px,18.1vw,270px);background:radial-gradient(ellipse 94% 130% at 32% -17%,rgba(var(--accentRGB),.49),transparent 85%),linear-gradient(125deg,rgba(var(--borderRGB),.086),transparent 68%),rgba(var(--panelRGB),var(--opacity))}
-.capture{grid-area:1/6/2/10}.topThree{grid-area:1/10/2/13}
-.plan{grid-area:2/1/4/5}.water{grid-area:2/5/3/7}.sleep{grid-area:2/7/3/10}.move{grid-area:2/10/3/13}
-.dailyHabits{grid-area:3/5/4/9}.reading{grid-area:3/9/4/13}
-.backlog{grid-area:4/1/5/5}.streaks{grid-area:4/5/5/8}.dailyNote{grid-area:4/8/5/13}
 .datetext{display:flex;flex-direction:column;align-items:flex-start;touch-action:pan-y}
-.datetext small{color:rgba(var(--textRGB),.72);letter-spacing:.08em;margin-bottom:1px}
-.datetext button{font-size:clamp(4.8rem,6.4vw,7.1rem);line-height:.99;letter-spacing:-.018em;gap:.16em;transform-origin:left;transform:scaleX(.87)}
 .datetext span,.accent,.dailyHabits .item small,.streaks b,.current,.selected{color:var(--accent)}
-.overview h3{font-size:1.15rem;letter-spacing:-.03em;font-weight:590;margin:11px 0 1px;overflow-wrap:anywhere}
-.next{font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:rgba(var(--textRGB),.63)}
-.monthinfo{margin-top:auto;padding:11px 0 8px}
-.monthinfo small{color:rgba(var(--textRGB),.69)}
 .track{height:7px;border-radius:12px;background:rgba(var(--borderRGB),.11);overflow:hidden}
 .track i,.lit,.rate button.lit{display:block;height:100%;background:var(--accent);box-shadow:0 0 10px var(--halo);border-radius:inherit}
-.overview .track i{background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 55%,white))}
 .dial{position:relative;width:clamp(89px,8.2vw,127px);aspect-ratio:1;flex:none;display:grid;place-items:center}
 .dial svg{position:absolute;width:100%;height:100%;inset:0;transform:rotate(-90deg);overflow:visible}
 .dial circle{fill:none;stroke:var(--line);stroke-width:8}
@@ -75,24 +55,12 @@ textarea{resize:vertical}
 .item,.task{gap:11px;min-height:39px;border-bottom:1px solid var(--fine);width:100%;text-align:left}
 .item:last-child,.task:last-child{border:0}
 .name,.taskText,.habitName{justify-content:flex-start;min-width:0;flex:1;min-height:36px;text-align:left;overflow-wrap:anywhere;font-weight:480}
-.name,.taskText,.item>span,.bookTitle,.event time{font-size:1rem}
-.topThree .item{min-height:44px}
+.name,.taskText,.item>span,.bookTitle{font-size:1rem}
 .check{border-radius:100%;width:21px;height:21px;border:1.5px solid rgba(var(--borderRGB),.26);color:transparent;flex:none;position:relative}
 .check:before{content:"";position:absolute;inset:-7px}
 .check.checked,.done .check{background:var(--accent);color:var(--accentInk);box-shadow:0 0 12px var(--halo);border-color:transparent}
 .done .name,.done .taskText>span,.block.done{color:rgba(var(--textRGB),.43);text-decoration:line-through}
 h4{font-size:.695rem;color:var(--muted);font-weight:490;margin:7px 0 3px}
-.plan .cap{margin-bottom:3px}
-.agenda{display:flex;flex-direction:column;flex:1;margin-bottom:10px}
-.event{gap:10px;min-height:42px;flex:1}
-.event time{font:500 .817rem var(--mono);color:var(--muted);min-width:53px;text-align:right}
-.event>i{height:7px;width:7px;border-radius:100%;box-shadow:0 0 9px var(--halo);background:var(--accent);position:relative;flex:none}
-.event.done>i{background:var(--muted);box-shadow:none}
-.event:has(+ .event)>i:after{content:"";position:absolute;top:11px;left:3px;width:1px;height:28px;background:var(--line)}
-.event .name{display:flex;align-items:flex-start;justify-content:center;flex-direction:column;gap:1px}
-.event .name span{max-width:100%}
-.event small{font:400 .76rem Life,sans-serif}
-.plan #quick{font-size:.93rem}
 .number{font-size:clamp(3.15rem,3.7vw,4.5rem);line-height:1.08;white-space:nowrap}
 .number small{font:400 .4em Display;color:var(--muted);text-transform:none;margin-left:4px}
 .adjust{gap:7px}
@@ -265,7 +233,7 @@ input[type=color]{width:29px;height:29px;border:0;padding:0;cursor:pointer;backg
 .range output{font: .8rem var(--mono);text-align:right;color:var(--muted)}
 .range input{accent-color:var(--accent);width:100%;margin:0}
 @media(hover:hover){
- nav button:not(.active):hover,.chip:hover,.light:hover,.icon:hover,.tabs button:not(.chosen):hover,.hour:hover,.entry:hover,.links button:hover,.cal button:hover,.level button:hover,.swatches button:hover{color:var(--text);background-color:var(--line)}
+ .chip:hover,.light:hover,.icon:hover,.tabs button:not(.chosen):hover,.hour:hover,.entry:hover,.links button:hover,.cal button:hover,.level button:hover,.swatches button:hover{color:var(--text);background-color:var(--line)}
  .primary:hover,.adjust .icon:last-child:hover{filter:brightness(1.12);transform:translateY(-1px)}
  .name:hover,.taskText:hover,.subtle:hover,.bookTitle:hover,.habitName:hover,.timestamp:hover,.undo:hover{color:var(--accent)}
  .check:hover,.block:hover{border-color:var(--accent)}
@@ -274,7 +242,6 @@ input[type=color]{width:29px;height:29px;border:0;padding:0;cursor:pointer;backg
 }
 @media(max-width:1180px){
  .capture .chip:nth-child(3){display:none}
- .board{grid-template-rows:auto minmax(176px,auto) minmax(212px,auto) auto}
  .waterbody{gap:7px}
  .water .dots{gap:2px}
  .water .dots i{width:5px}
@@ -282,25 +249,11 @@ input[type=color]{width:29px;height:29px;border:0;padding:0;cursor:pointer;backg
  .cap h2{font-size:.71rem}
  .dailyHabits .dots{gap:3px}
  .dailyHabits .dots i{width:6px;height:6px}
- .event{gap:8px}
  .name,.taskText,.item>span{font-size:.94rem}
 }
 @media(max-width:990px){
- .board{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:auto;grid-auto-rows:auto}
- .board>.card{grid-area:auto;grid-column:span 3}
- .board .overview{order:0}
- .board .capture{order:1}
- .board .plan{order:2;grid-row:span 2}
- .board .topThree{order:3}
- .board .dailyHabits{order:4}
- .board .water,.board .sleep,.board .move{order:5;grid-column:span 2;min-height:183px}
- .board .reading,.board .dailyNote{order:6}
- .board .backlog,.board .streaks{order:7}
- .datetext button{font-size:5.6rem}
  .capture .chip:nth-child(3){display:inline-flex}
  .capture .chip{font-size:.72rem}
- .topThree .item{min-height:40px}
- nav button{padding:0 11px}
  .word .display{font-size:4.6rem}
  .word .row small{font-size:.73rem}
  .word{min-height:230px}
@@ -313,18 +266,9 @@ input[type=color]{width:29px;height:29px;border:0;padding:0;cursor:pointer;backg
  :root{--pad:15px;--gap:11px}
  .wrap{width:calc(100% - 26px)}
  body{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
- .top{height:66px}
- .brand{font-size:1.38rem}
- .brand i{width:31px;height:31px}
- .tools .icon{width:37px;height:37px}
- nav{position:fixed;top:auto;bottom:calc(10px + env(safe-area-inset-bottom));width:min(94vw,470px);transform:translateX(-50%);padding:5px;gap:1px;background:rgba(var(--panelRGB),.88);backdrop-filter:blur(23px);-webkit-backdrop-filter:blur(23px);box-shadow:0 5px 26px #0008;border-radius:32px}
- nav button{flex:1;flex-direction:column;height:49px;gap:4px;font-size:.79rem;padding:0}
- nav button svg{width:17px;height:17px}
  #notice{bottom:calc(80px + env(safe-area-inset-bottom))}
  .capture .chip:nth-child(3){display:none}
- .datetext button{font-size:4.6rem}
  .dial{width:80px}
- .board .sleep .meta{font-size:.64rem}
  .dailyHabits .dots{display:none}
  .split,.annual{grid-template-columns:minmax(0,1fr)}
  .lifeWheel{grid-area:auto}
@@ -354,25 +298,14 @@ input[type=color]{width:29px;height:29px;border:0;padding:0;cursor:pointer;backg
  .monthCell .calendarItem,.monthCell .moreItems{font-size:.72rem;padding:4px 2px;min-height:30px}
  .monthCell time{display:block;font-size:.64rem;margin:0 0 2px;overflow:hidden;text-overflow:ellipsis}
  .cal>b{font-size:.75rem}
- input:not([type=range],[type=color],[type=checkbox],[type=radio],[type=file]),textarea,.capture textarea,.plan #quick,select{font-size:16px}
+ input:not([type=range],[type=color],[type=checkbox],[type=radio],[type=file]),textarea,.capture textarea,select{font-size:16px}
  .adjust .icon{width:33px;height:33px}
  .check{width:23px;height:23px}
  .name,.taskText,.item>span{font-size:1rem}
  .item{min-height:43px}
 }
 @media(max-width:650px){
- .board{grid-template-columns:repeat(2,minmax(0,1fr))}
  .board>.card{grid-column:1/-1}
- .board .water,.board .sleep{grid-column:span 1}
- .board .plan{order:3;grid-row:auto}
- .board .topThree{order:2}
- .board .move{order:5;grid-column:1/-1;min-height:0}
- .board .dailyHabits{order:6}
- .board .reading,.board .dailyNote{order:7}
- .board .overview{min-height:208px}
- .overview .dial{width:26%;max-width:112px}
- .datetext button{font-size:clamp(4.4rem,17.5vw,5.8rem)}
- .overview h3{margin-top:10px}
  .capture .chip:nth-child(3){display:inline-flex}
  .capture .chip{font-size:.72rem;padding-inline:6px}
  .capture textarea{min-height:98px}
@@ -389,7 +322,6 @@ input[type=color]{width:29px;height:29px;border:0;padding:0;cursor:pointer;backg
  .movebody>div:last-child{grid-template-columns:1fr 1fr;gap:8px}
  .movebody .undo{grid-column:1/-1}
  .dailyHabits .dots{display:flex}
- .event{min-height:47px}
  .cap h2{font-size:.76rem}
  .bar .row{width:100%;justify-content:space-between}
  .bar .row button{padding-inline:9px}
@@ -403,7 +335,6 @@ input[type=color]{width:29px;height:29px;border:0;padding:0;cursor:pointer;backg
 }
 @media(max-width:390px){
  .capture .chip:nth-child(3){display:none}
- .datetext button{font-size:4.2rem}
  .weekbar h1{font-size:1.8rem}
  .weekbar .icon{width:26px;height:26px;min-height:26px}
  .weekbar .light{padding-inline:7px}

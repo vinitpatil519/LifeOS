@@ -1,0 +1,10 @@
+.data
+.agents
+.openai
+.env*
+dist
+node_modules
+public/dashboard.js
+public/dashboard.css
+public/urbanist.woff2
+public/urbanist-license.txt

@@ -1,5 +1,5 @@
-// Optional browser regression checks. Run from the project root with the two
-// test-only packages listed in README. No network access or user data required.
+import './browser-env.mjs'
+// Mouse and touch checks use an isolated Chromium profile.
 import assert from 'node:assert/strict'
 import {resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
@@ -26,7 +26,7 @@ for(const touch of [false,true]){
   await page.reload()
   const read=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('lifeos.v1')))
   const act=async name=>{
-   await page.locator('[data-action="'+name+'"]').click()
+   await page.locator('[data-action="'+name+'"]:visible').first().click()
    console.log('Opened',name,touch?'touch':'mouse')
   }
   const rect=selector=>page.locator(selector).boundingBox()

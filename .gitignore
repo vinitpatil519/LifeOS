@@ -6,3 +6,7 @@ node_modules/
 .vercel/
 .env*
 .DS_Store
+public/dashboard.js
+public/dashboard.css
+public/urbanist.woff2
+public/urbanist-license.txt

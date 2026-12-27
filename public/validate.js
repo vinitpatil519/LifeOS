@@ -17,7 +17,7 @@ function valid(data){
  if(!data.logs||typeof data.logs!=='object'||Array.isArray(data.logs))return false
  if(!Object.entries(data.logs).every(([s,l])=>isDate(s)&&log(l)))return false
  if(!optional(data.book,b=>text(b,80))||!optional(data.waterGoal,n=>range(n,16,1))||
-  !optional(data.moveGoal,n=>range(n,1440,1))||!optional(data.pageGoal,n=>range(n,999,1)))return false
+  !optional(data.stepGoal,n=>range(n,100000,1))||!optional(data.moveGoal,n=>range(n,1440,1))||!optional(data.pageGoal,n=>range(n,999,1)))return false
  if(!optional(data.quits,qs=>list(qs,q=>q&&text(q.title,80)&&isDate(q.date))))return false
  if(data.years!==undefined){
   if(!data.years||typeof data.years!=='object'||Array.isArray(data.years))return false

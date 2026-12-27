@@ -4,10 +4,9 @@ import {readFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
 
 const source=readFileSync(new URL('../public/planner.js',import.meta.url),'utf8')
-const helpers=readFileSync(new URL('../public/app.js',import.meta.url),'utf8')
-const dateHelpers=helpers.slice(helpers.indexOf('const pad='),helpers.indexOf('const esc='))
-const context={document:{addEventListener(){}}}
-runInNewContext(dateHelpers+source,context)
+const core=readFileSync(new URL('../public/core.js',import.meta.url),'utf8')
+const context={document:{addEventListener(){}},day:'2026-12-20'}
+runInNewContext(core+source,context)
 const {parseLine,layoutEvents}=context
 
 test('Week resolves natural dates, recurrence and durations',()=>{
@@ -31,8 +30,7 @@ test('simultaneous events use adjacent columns and release them afterward',()=>{
 })
 
 test('habit streaks skip days off and stop at the first missed scheduled date',()=>{
- const streak=helpers.slice(helpers.indexOf('function streak('),helpers.indexOf('function habits('))
- const run=runInNewContext("const day='2026-12-20';"+streak+";streak",context)
+ const run=context.streak
  const dates=['2026-12-14','2026-12-16','2026-12-18']
  assert.equal(run({days:[1,3,5],dates}),3)
  assert.equal(run({days:[1,3,5],dates:[dates[0],dates[2]]}),1)
